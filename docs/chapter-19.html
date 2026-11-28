@@ -33,6 +33,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./chapter-20.html" rel="next">
 <link href="./chapter-18.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -2020,6 +2021,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Study Planning</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Inference Pitfalls</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -2413,7 +2420,7 @@ Figure&nbsp;19.2: Simulation results showing how the significance criterion, sam
 <h3 data-number="19.1.1" class="anchored" data-anchor-id="consequences-of-power"><span class="header-section-number">19.1.1</span> Consequences of power</h3>
 <div class="page-columns page-full"><p>There are at least two important reasons to care about statistical power. First, generally we can’t control how big an effect is in the population, but we can increase our chance of correctly rejecting a null hypothesis by designing studies with a large sample sizes and high statistical power. If we run a study with low statistical power, it will be what is called <strong>underpowered</strong> and we have low hope of correctly finding a statistically significant effect, even if it does exist in the population. Underpowered research may only be a waste of resources.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>underpowered</strong> = The state of a study having too small of a sample size to reliably detect a true effect as significant.</span></div></div>
 <p>Second, it turns out that any positive findings that come from an underpowered study are more likely to be false compared to a well-powered study. How can this be? Even if we run a study with a small sample size, if we find a significant effect, that would just mean the effect is a large one, right?</p>
-<p>It’s counter-intuitive, but when a research literature in general is made up of studies studies finding positive effects but with low power, the chance that any one published study is a false positive is high. This is because it is harder for true positives to be found, but still possible to find false positives. We can use math to demonstrate this explicitly:</p>
+<p>It’s counter-intuitive, but when a research literature in general is made up of studies finding positive effects but with low power, the chance that any one published study is a false positive is high. This is because it is harder for true positives to be found, but still possible to find false positives. We can use math to demonstrate this explicitly:</p>
 <div class="page-columns page-full"><p>When we open up a research paper reporting an effect, we want to know how likely the results in that study are to be a good reflection of reality - a <em>true positive</em>. We want the <strong>positive predictive value</strong> of any one research paper to be high:</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>positive predictive value</strong> = the probability that a single published study in a research literature is a true positive.</span></div></div>
 <p><span class="math display">\[PPV = \frac{P(true positive)}{P(true positive) + P(false positive)}\]</span></p>
 <p>This is the proportion of positive results that are true positives.</p>
@@ -2448,7 +2455,7 @@ Figure&nbsp;19.2: Simulation results showing how the significance criterion, sam
 <li>effect size</li>
 </ul>
 <div class="page-columns page-full"><p>It turns out that if you know three of these pieces, you can compute the fourth. This computation is called a <strong>power analysis</strong>. It finds, given a certain population effect size and Type I error rate, what power you have to detect that effect as significant. Typically in psychology, we want at least 80% power.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>power analysis</strong> = the mathematical computation of needed sample size for a specified level of power, Type I error rate, and effect size</span></div></div>
-<p>For instance, let’s say we are interested in how much variance in a target variable is explained by an experimental manipulation with multiple categories. In this case, our estimand is a statistical model’s <span class="math inline">\(R^2\)</span> estimate. Also, let’s say we are only interested in knowing of <span class="math inline">\(\rho^2\)</span> is at least as large as a medium effect, <span class="math inline">\(\rho^2 = 0.1\)</span>. If it’s actually smaller then this, we wouldn’t care about it. If it is larger, we want to find our estimate as significant. Based on this information, the significance criterion we plan to use, and the level of power we want, we can figure out what sample size we should collect.</p>
+<p>For instance, let’s say we are interested in how much variance in a target variable is explained by an experimental manipulation with multiple categories. In this case, our estimand is a statistical model’s <span class="math inline">\(R^2\)</span> estimate. Also, let’s say we are only interested in knowing of <span class="math inline">\(\rho^2\)</span> is at least as large as a medium effect, <span class="math inline">\(\rho^2 = 0.1\)</span>. If it is actually smaller than this, we wouldn’t care about it. If it is larger, we want to find our estimate as significant. Based on this information, the significance criterion we plan to use, and the level of power we want, we can figure out what sample size we should collect.</p>
 <p>There are many resources in R for doing power analysis like this. We will pick a particular package <code>MBESS</code> because it has power analysis functions built for statistical models like we have been building (as well as precision planning functions, which we will cover next). Within this package is a function designed to do power planning for an <span class="math inline">\(R^2\)</span> estimate, <code>ss.power.R2()</code>. This function at minimum needs to be given four arguments:</p>
 <ul>
 <li><code>Population.R2=</code>: What effect size are you planning for? In this example, we think an effect size of at least <span class="math inline">\(\rho^2 = 0.1\)</span> is noteworthy, so we will plan for that (alternatively, you could use the argument <code>Cohen.f2=</code> instead with that version of the effect size).</li>
@@ -3204,6 +3211,9 @@ Note
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./chapter-20.html" class="pagination-link" aria-label="Statistical Inference Pitfalls">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Inference Pitfalls</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

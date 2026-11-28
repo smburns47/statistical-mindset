@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>20&nbsp; Statistical Inference Pitfalls – Foundations for a Statistical Mindset</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-19.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-036d2a129aeaaa93511f8be1d1478034.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-15a2b56bc4678887a0eb5a686252e220.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-036d2a129aeaaa93511f8be1d1478034.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-14.html">Making Conclusions with Data</a></li><li class="breadcrumb-item"><a href="./chapter-20.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Inference Pitfalls</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Foundations for a Statistical Mindset</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Working with Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Statistics as a Way of Thinking</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What are Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Organizing Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Cleaning Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Summarizing a Variable</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Patterns Among Multiple Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Communicating Data Summaries</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Predicting &amp; Explaining Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Where Data Come From</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Modeling the Data Generation Process</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Interpreting Model Coefficients</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Interpreting Model Uncertainty</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Making a Model More Detailed</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Evaluating Model Fit</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Making Conclusions with Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">From Samples to Populations</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Effect Estimation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Null Hypothesis Testing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Connection to Other Statistical Frameworks</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Communicating Inferences</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Study Planning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-20.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Inference Pitfalls</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Advanced Modeling &amp; Inference</span></span>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-replication-crisis" id="toc-the-replication-crisis" class="nav-link active" data-scroll-target="#the-replication-crisis"><span class="header-section-number">20.1</span> The replication crisis</a></li>
+  <li><a href="#misinterpreted-inferential-statistics" id="toc-misinterpreted-inferential-statistics" class="nav-link" data-scroll-target="#misinterpreted-inferential-statistics"><span class="header-section-number">20.2</span> Misinterpreted inferential statistics</a>
+  <ul class="collapse">
+  <li><a href="#marginal-significance" id="toc-marginal-significance" class="nav-link" data-scroll-target="#marginal-significance"><span class="header-section-number">20.2.1</span> “Marginal” significance</a></li>
+  <li><a href="#statistical-vs.-practical-significance" id="toc-statistical-vs.-practical-significance" class="nav-link" data-scroll-target="#statistical-vs.-practical-significance"><span class="header-section-number">20.2.2</span> Statistical vs.&nbsp;practical significance</a></li>
+  <li><a href="#accepting-a-null" id="toc-accepting-a-null" class="nav-link" data-scroll-target="#accepting-a-null"><span class="header-section-number">20.2.3</span> Accepting a null</a></li>
+  <li><a href="#error-control" id="toc-error-control" class="nav-link" data-scroll-target="#error-control"><span class="header-section-number">20.2.4</span> Error control</a></li>
+  </ul></li>
+  <li><a href="#estimation-bias" id="toc-estimation-bias" class="nav-link" data-scroll-target="#estimation-bias"><span class="header-section-number">20.3</span> Estimation bias</a>
+  <ul class="collapse">
+  <li><a href="#internal-validity" id="toc-internal-validity" class="nav-link" data-scroll-target="#internal-validity"><span class="header-section-number">20.3.1</span> Internal validity</a></li>
+  <li><a href="#external-validity" id="toc-external-validity" class="nav-link" data-scroll-target="#external-validity"><span class="header-section-number">20.3.2</span> External validity</a></li>
+  </ul></li>
+  <li><a href="#question-ambiguity" id="toc-question-ambiguity" class="nav-link" data-scroll-target="#question-ambiguity"><span class="header-section-number">20.4</span> Question ambiguity</a>
+  <ul class="collapse">
+  <li><a href="#incorrect-estimands" id="toc-incorrect-estimands" class="nav-link" data-scroll-target="#incorrect-estimands"><span class="header-section-number">20.4.1</span> Incorrect estimands</a></li>
+  <li><a href="#p-hacking" id="toc-p-hacking" class="nav-link" data-scroll-target="#p-hacking"><span class="header-section-number">20.4.2</span> p-hacking</a></li>
+  </ul></li>
+  <li><a href="#how-to-detect-questionable-research-practices" id="toc-how-to-detect-questionable-research-practices" class="nav-link" data-scroll-target="#how-to-detect-questionable-research-practices"><span class="header-section-number">20.5</span> How to detect questionable research practices</a></li>
+  <li><a href="#protective-research-practices" id="toc-protective-research-practices" class="nav-link" data-scroll-target="#protective-research-practices"><span class="header-section-number">20.6</span> Protective research practices</a>
+  <ul class="collapse">
+  <li><a href="#preregistration" id="toc-preregistration" class="nav-link" data-scroll-target="#preregistration"><span class="header-section-number">20.6.1</span> Preregistration</a></li>
+  <li><a href="#conducting-replications" id="toc-conducting-replications" class="nav-link" data-scroll-target="#conducting-replications"><span class="header-section-number">20.6.2</span> Conducting replications</a></li>
+  <li><a href="#multiverse-analysis" id="toc-multiverse-analysis" class="nav-link" data-scroll-target="#multiverse-analysis"><span class="header-section-number">20.6.3</span> Multiverse analysis</a></li>
+  <li><a href="#transparency" id="toc-transparency" class="nav-link" data-scroll-target="#transparency"><span class="header-section-number">20.6.4</span> Transparency</a></li>
+  </ul></li>
+  <li><a href="#sec-ch20-resources" id="toc-sec-ch20-resources" class="nav-link" data-scroll-target="#sec-ch20-resources"><span class="header-section-number">20.7</span> Chapter resources</a>
+  <ul class="collapse">
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link" data-scroll-target="#learning-goals"><span class="header-section-number">20.7.1</span> Learning goals</a></li>
+  <li><a href="#new-concepts" id="toc-new-concepts" class="nav-link" data-scroll-target="#new-concepts"><span class="header-section-number">20.7.2</span> New concepts</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-14.html">Making Conclusions with Data</a></li><li class="breadcrumb-item"><a href="./chapter-20.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Inference Pitfalls</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch20" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Inference Pitfalls</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="images/header-ch19.png" class="img-fluid"></p>
+<p>We are very nearly done with this book on the foundations of statistical methods in psychology research. So far you have learned how to read, clean, summarize, and visualize data. You’ve also learned several ways to model data, making predictions about a target variable based on information in other variables. Finally, you’ve learned how to evaluate those models and making inferences about the state of the world based on their results.</p>
+<p>All of this empowers you to seek insights from data. However, you also have the power to do dangerous things with data. You’ve learned about how easy bias and misinterpretation are. Given the objective veneer that statistics bring to our arguments, it behooves us to wield these statistics responsibly. In this final chapter, we will learn about common pitfalls of statistical inference, the consequences of using statistics badly, and how to look out for these practices in our own and others’ research.</p>
+<section id="the-replication-crisis" class="level2 page-columns page-full" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="the-replication-crisis"><span class="header-section-number">20.1</span> The replication crisis</h2>
+<p>Most people think that science is a reliable way to answer questions about the world. When our physician prescribes a treatment, we trust that it is known to be effective through careful research. We have similar faith that the airplanes that we fly in aren’t going to fall from the sky.</p>
+<p>This kind of confidence comes from an entire literature of research, not simply one research study. But the quality of individual studies contribute to the credibility of the overall body of knowledge. Ideally, scientific findings will be three things:</p>
+<ul>
+<li><strong>Reproducible</strong>: If you performed the same analysis on the same data, you would get the same conclusion. In other words, there were no mistakes made in the process of analyzing some data and all steps of the process are able to be performed again.</li>
+<li><strong>Replicable</strong>: If you performed the same analysis on a new sample of data - i.e., doing a replication study - you would get the same conclusion.<br>
+</li>
+<li><strong>Robust</strong>: If you performed a slightly different analysis on the same data, you would get the same overall conclusion. Some conclusions are robust across reasonable variations in analysis while some are contingent on specific decisions like exclusion of certain outliers or operationalizing a variable slightly differently.</li>
+</ul>
+<div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>reproducibility</strong> = when the same analysis performed on the same data produces the same result as an original research report.</span><span class="margin-aside"><strong>replicability</strong> = when the same analysis performed on a new sample of data produces the same result as an original research report.</span><span class="margin-aside"><strong>robustness</strong> = when a slightly different analysis performed on the same data produces the same result as an original research report</span></div><p>However, there has been an increasing concern that science may not always work as well as we think. In 2004, the renowned psychologist Daryl Bem published a book chapter called “Writing the Empirical Journal Article” in order to give advice to budding scientists on how to publish their research. Bem provided suggestions such as:</p>
+<blockquote class="blockquote">
+<p><strong>Which article should you write?</strong> There are two possible articles you can write: (1) the article you planned to write when you designed your study or (2) the article that makes the most sense now that you have seen the results. They are rarely the same, and the correct answer is (2).</p>
+</blockquote>
+<p>In another section, he continues:</p>
+<blockquote class="blockquote">
+<p><strong>Analyzing data</strong> Examine them from every angle. Analyze the [variable levels] separately. Make up new composite indices. If a datum suggests a new hypothesis, try to find further evidence for it elsewhere in the data. If you see dim traces of interesting patterns, try to reorganize the data to bring them into bolder relief. If there are participants you don’t like, or trials, observers, or interviewers who gave you anomalous results, drop them (temporarily). Go on a fishing expedition for something — anything — interesting.</p>
+</blockquote>
+<p>At first glance, this may seem like good advice. Data are just numbers that represent the world, so we should do whatever we can to reveal the message they communicate, right?</p>
+<p>Unfortunately, as we have seen in the prior chapters, there are many ways numbers can lead us astray. Without being careful, the inferences we make about data can be false positives, imprecise, biased, etc. There are many ways to analyze data, and those data analyses can lead to different conclusions. If we have a particular conclusion we <em>want</em> to reveal through data (either about the size of an effect or just a significant finding in general), we can often “massage” the data in a particular way in order to reveal that conclusion. British economist Ronald Coase captured this reality succinctly, when he wrote: “If you torture the data long enough, it will confess to anything.”</p>
+<p>The sorts of data manipulations in search of a significant result that Bem recommended are now considered questionable research practices. But in 2004, not many people thought of them that way. They came to the center stage of psychology in 2011 when the same Daryl Bem <a href="https://psycnet.apa.org/doiLanding?doi=10.1037%2Fa0021524">published a paper</a> claiming to have discovered evidence of psychic abilities in his participants. Specifically, he claimed that his participants demonstrated a significant effect of precognition when they were able to predict information in the future at levels significantly above chance.</p>
+<p>This was a shocking claim, and attracted a lot of attention. Upon closer inspection, other researchers <a href="http://www.talyarkoni.org/blog/2011/01/10/the-psychology-of-parapsychology-or-why-good-researchers-publishing-good-articles-in-good-journals-can-still-get-it-totally-wrong/">pointed out</a> that Bem had engaged in the following QRPs:</p>
+<ul>
+<li>The paper published the results of 9 studies, but the sample sizes varied across studies for unknown reasons</li>
+<li>Different studies appear to have been lumped together or split apart</li>
+<li>The studies test many different hypotheses, and it’s not clear which were planned in advance</li>
+<li>Most of the p-values are very close to 0.05</li>
+<li>It’s not clear how many other studies were run but not reported</li>
+</ul>
+<p>If the data are re-analyzed with a pre-registered plan, the results don’t replicate. There was no robust evidence of precognition.</p>
+<p>But how could such a hugely respected scientist get it so wrong? Surely this must be a fluke? A team of researchers (together called the Open Science Collaboration) were perturbed by this turn of events, and set out to find how common these QRPs were across the field. This systematic investigation led to a 2015 paper called <a href="https://www.science.org/doi/10.1126/science.aac4716">“Estimating the reproducibility of psychological science”</a>.</p>
+<p>It would not be an exaggeration to say that this paper was Earth-shattering for the field of psychology. The large team of researchers chose 100 well-cited psychology studies and attempted to reproduce the results originally reported in the papers by rerunning the studies in the exact same way. Whereas 97% of the original papers had reported statistically significant findings, only 36% of these effects were statistically significant in the replication studies. It seemed like the majority of psychological knowledge was built on nothing but hot air. And although psychology got much of the attention (and criticism), in the ensuing years it also became clear that other fields of research suffered from the same crisis of replicability, such as <a href="https://elifesciences.org/articles/04333">cancer biology</a>, <a href="https://www.nature.com/articles/548485a">chemistry</a>, <a href="https://www.nber.org/system/files/working_papers/w22989/w22989.pdf">economics</a>, and <a href="https://www.nature.com/articles/s41562-018-0399-z">other social sciences</a>.</p>
+<p>Clearly, the traditional way of doing research was failing us. Statistics based on questionable research practices and the incentives of hunting for anything that was significant lead to a majority of research being unreplicable, which stalls progress and wastes billions of dollars in research funding. It was time for a better way of doing research.</p>
+<p>In the years since, the field has been evolving. Different statistical standards are being debated, new standards are emerging, and problematic practices are diminishing. In this chapter, we will discuss some of the statistical pitfalls that lead to unreliable evidence so that you know to avoid them in your own research, and to be sensitive to their use in research that you read.</p>
+</section>
+<section id="misinterpreted-inferential-statistics" class="level2 page-columns page-full" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="misinterpreted-inferential-statistics"><span class="header-section-number">20.2</span> Misinterpreted inferential statistics</h2>
+<p>Let’s start with inference pitfalls that concern misinterpretations of inference results in the Frequentist framework. These misinterpretations are common because of the convoluted process of null hypothesis significance testing and the sometimes unintuitive nature of probability. Yet, if not fixed, they lead to poor reproducibility and replicability. However, once you know about these pitfalls, they are the easiest to fix in your own analyses.</p>
+<p>Recall that a p-value is defined as the probability to obtain an estimate at least as extreme as the observed one if the null hypothesis is true (i.e., if there is no effect in the population). If the p-value is smaller than the <span class="math inline">\(\alpha\)</span> threshold, we decide the estimate is so unlikely under the null hypothesis that we think the null hypothesis is probably not the truth. We label our estimate “significant” and reject the null hypothesis.</p>
+<p>But also recall that there are a number of limitations to this decision-making process:</p>
+<ul>
+<li><strong>Type I and Type II error are never 0</strong>: From the way a significance threshold is defined, there is always a chance that we’re incorrectly rejecting the null or failing to reject it when we should.</li>
+<li><strong>Significance is a binary decision</strong>: The <span class="math inline">\(\alpha\)</span> criterion is a threshold for a yes/no decision.</li>
+<li><strong>p-value is the probability of an estimate given the null hypothesis</strong>: It is <em>not</em> the probability of the null hypothesis given an estimate.</li>
+<li><strong>p-value depends on sample size</strong>: A really big effect will still be consistent with the null hypothesis, or a trivially small effect will be significant, depending on the sample size.</li>
+<li><strong>Can only reject the null hypothesis, not support it</strong>: Null hypothesis significance testing is a method only for eliminating options.</li>
+</ul>
+<p>These limitations mean that p-values can only provide certain kinds of evidence. However, because null hypothesis significance testing is so ubiquitous, some people forget this fact and try to use p-values to support arguments that they fundamentally cannot speak to. Below are common misinterpretations that occur when someone forgets the above limitations:</p>
+<section id="marginal-significance" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="marginal-significance"><span class="header-section-number">20.2.1</span> “Marginal” significance</h3>
+<p>Sometimes you will see an analysis with a p-value somewhere between 0.05 and 0.1. This is a small probability, but not so small as to be significant when using an <span class="math inline">\(\alpha\)</span> criterion of 0.05. <span class="math inline">\(p=0.06\)</span> is not statistically significant, just as <span class="math inline">\(p=0.60\)</span> is not statistically significant. Yet, that feels wrong to say. If only the number was just a <em>little</em> bit different, you could make a different conclusion. Because of that impulse, some people will describe these sorts of p-values as “marginally significant” or “approaching significance.” While there isn’t anything inherently wrong with dividing significance definitions into more bins besides significant / not significant, the problem arises when people then treat a “marginally significant” result in the same way they would treat a significant result. That is moving the goal posts and inflating one’s Type I error without realizing it, leading to a higher proportion of wrong conclusions.</p>
+</section>
+<section id="statistical-vs.-practical-significance" class="level3" data-number="20.2.2">
+<h3 data-number="20.2.2" class="anchored" data-anchor-id="statistical-vs.-practical-significance"><span class="header-section-number">20.2.2</span> Statistical vs.&nbsp;practical significance</h3>
+<p>Performing null hypothesis significance testing is a useful step along the way of understanding the data generation process. It helps you understand whether or not to believe an estimand is consistent with a particular value in a descriptive research goal; whether a model has any predictive performance above 0; or whether there is some explanatory role of one variable in the creation of another. But if you get a statistically significant result, that only tells you that the value of the estimand probably isn’t 0 (or some other value you chose as a null hypothesis). That result does not tell you how <em>important</em> the effect is. It’s a problem when people rely on significance testing only for making important decisions like public policy proposals or health recommendations. There is always an opportunity cost to pursuing one option over another. If a significant but trivial effect is pursued, money/time/public trust might be wasted without a practical amount of gain.</p>
+</section>
+<section id="accepting-a-null" class="level3" data-number="20.2.3">
+<h3 data-number="20.2.3" class="anchored" data-anchor-id="accepting-a-null"><span class="header-section-number">20.2.3</span> Accepting a null</h3>
+<p>When a hypothesis test <em>fails</em> to reject the null hypothesis, that does not necessarily mean the null hypothesis is true. It is still a plausible option for reality, but so are other options. Sometimes you will see other people claim, erroneously, that a non-significant p-value means there is no effect of an explanatory variable. But this is problematic, especially in small research studies, because the effect estimate could be consistent with a meaningful effect - it just wasn’t measured precisely enough. “Absence of evidence is not evidence of absence” is a concise way of describing this inference pitfall. If you want do build evidence for the null hypothesis specifically, other tools like equivalence testing or Bayesian model comparison are necessary.</p>
+</section>
+<section id="error-control" class="level3 page-columns page-full" data-number="20.2.4">
+<h3 data-number="20.2.4" class="anchored" data-anchor-id="error-control"><span class="header-section-number">20.2.4</span> Error control</h3>
+<p>Another thing to be aware of when interpreting a hypothesis test result is what to do when you’ve run <em>multiple</em> hypothesis tests.</p>
+<p>Imagine you want to understand how well SAT scores predict future education success. To test this robustly, you decide to operationalize education success four different ways: college GPA, college class rank, MCAT scores, and job placement. You find that SAT is a statistically significant explanatory variable for each of these target variables (<span class="math inline">\(p = 0.01, p = 0.03, p = 0.005, p = 0.04\)</span>). Sounds great, right?</p>
+<p>But there is a danger to doing multiple comparisons like this. When we do a hypothesis test, we set an <span class="math inline">\(\alpha\)</span> level to define what will count as an unlikely sample estimate. But that doesn’t mean the null sampling distribution <em>can’t</em> produce something unlikely. It is possible that we reject the null hypothesis when it is in fact true - that we commit a Type I error.</p>
+<p>In the event the null hypothesis is true, if we set our Type I error rate at 0.05 (that is, we define 5% of the least likely estimates as unlikely) and we do a lot of hypothesis tests, we will make a Type I error, on average, one out of every 20 times (5% of the time). When the null hypothesis is true, we will erroneously get a statistically significant result 5% of the time. On the flipside, that means we avoid making a Type I error 95% of the time.</p>
+<p>This is okay if all we care about is a single test. But if we do <em>four tests</em> to try and answer the same question, as in the example above, we want to achieve a 95% rate of avoiding Type I error across <em>all those tests</em>, not just for each one separately.</p>
+<p>You can think of it like flipping a coin. If you flip a coin once, the probability that it will come up heads is 50%. But if you flip a coin four times, the probability of all four coming up heads is a lot less than 50%. Similarly, if you do a single hypothesis test, the probability of avoiding a Type I error is 95%. But if you do four hypothesis tests, the probability of avoiding a Type I error each time falls below 95%.</p>
+<div class="page-columns page-full"><p>How much below 95%? If the probability of a true negative is 95%, the probability that all four tests are true negatives would be a joint probability <span class="math inline">\(0.95*0.95*0.95*0.95\)</span>, or 0.815. Therefore, the probability that any one of these four tests is a <em>false positive</em> is 1 minus 0.815, or 0.185. This is called the <strong>family-wise error rate</strong>. What this means is that, when the null hypothesis is true, the probability of making a Type I error on any one of the comparisons is 0.185 (which is higher than 0.05). With every additional hypothesis test we run that targets the same question, the chance increases that we’ve made a Type I error when making conclusions about that question.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>family-wise error rate</strong> = When the null hypothesis is true, the probability of getting a false positive across any of a set of multiple statistical tests.</span></div></div>
+<p>In modern scientific research, we are increasingly asking questions that involve multi-dimensional constructs and thus many hypothesis tests. These scenarios can be found all across the social and life sciences. The more tests that are run, the bigger the Type I error and risk of erroneous conclusions such as <a href="https://www.wired.com/2009/09/fmrisalmon/">finding significant brain activity in a dead salmon</a>.</p>
+<div class="page-columns page-full"><p>To control this family-wise error rate, one needs to do <strong>multiple comparison correction</strong>. There are a suite of tools for this. Some involve more sophisticated math than others, but all involve adjusting the p-values of a hypothesis test before comparing it to an <span class="math inline">\(\alpha\)</span> criterion for making decisions about significance. This adjustment is dependent on the number of tests we run. The simplest multiple comparison correction method is called the <strong>Bonferroni adjustment</strong>, named after the person who proposed it. In this method, if we want to maintain a 95% chance of not making a Type I error on <em>any</em> of our comparisons, we would simply divide our original <span class="math inline">\(\alpha\)</span> criterion (0.05) by the number of tests we ran (4). This will give us a new criterion to judge significance by (0.05/4 = 0.0125).</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>multiple comparison correction</strong> = The process of adjusting model estimates or significance criteria in order to minimize family-wise error rate.</span><span class="margin-aside"><strong>Bonferroni adjustment</strong> = A method used for multiple comparison correction, in which family-wise error rate is controlled by dividing an <span class="math inline">\(alpha\)</span> criterion by the number of tests run.</span></div></div>
+<p>In our example above, we found significant relationships between SAT scores and various operationalizations of future education success at <span class="math inline">\(p = 0.01, p = 0.03, p = 0.005\)</span>, and <span class="math inline">\(p = 0.04\)</span>, respectively. If any of those comparisons had been done alone, we would simply compare those p-values to <span class="math inline">\(\alpha = 0.05\)</span> and find that SAT scores significantly predict education attainment (in the specific way we defined it with that one variable operationalization). But because we did four tests, there is a risk that any one of those tests is an incorrect rejection of the null hypothesis. In order to control that risk with Bonferroni correction and keep the Type I <em>family-wise</em> error rate to 5%, we adjust down our <span class="math inline">\(\alpha\)</span> criterion based on the number of tests we ran, to 0.0125. <span class="math inline">\(p = 0.01\)</span> and <span class="math inline">\(p = 0.005\)</span> are still lower than this new criterion, so we still decide that SAT scores significantly predict college GPA and MCAT scores. But <span class="math inline">\(p = 0.03\)</span> and <span class="math inline">\(p = 0.04\)</span> are not below this new criterion, so we cannot decide that SAT scores predict college class rank or job placement.</p>
+<p>The Bonferroni adjustment is straightforward, and essentially makes our decision criteria for any one test more stringent. But some people think it is overly conservative - in other words, that it’s trying too hard to protect us from making Type I error. The corrected criterion can get very small if the number of multiple comparisons gets large. Although this decreases the chance of making a Type I error, it increases the chance of making a Type II error of not detecting a difference when one does exist. We’ve taught you the Bonferroni correction because it is the easiest to use, but other less conservative multiple comparison corrections are more common in research and include <a href="https://www.statisticshowto.com/probability-and-statistics/statistics-definitions/post-hoc/tukey-test-honest-significant-difference/">Tukey’s Honestly Significant Difference Test</a> and the <a href="https://www.statisticshowto.com/benjamini-hochberg-procedure/">Benjamini-Hochberg False Discovery Rate</a>.</p>
+</section>
+</section>
+<section id="estimation-bias" class="level2 page-columns page-full" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="estimation-bias"><span class="header-section-number">20.3</span> Estimation bias</h2>
+<p>Mis-interpreted inferential statistics are easy to fix - just interpret them correctly. Another class of inference pitfalls that cause trouble are sources of estimation bias, and being unaware of them. While it’s possible to recover from these pitfalls within a study, it usually takes more work, such as fitting a different statistical model.</p>
+<p>We’ve discussed estimation bias in <a href="chapter-15.html" class="quarto-xref"><span>Chapter 15</span></a> already, but in a rather abstract way where we simply defined it as something about our data sampling, modeling, and/or estimation process that produces systematically wrong estimates. Here, let’s discuss what meaningful consequences wrong estimates have on our efforts to form conclusions from data.</p>
+<section id="internal-validity" class="level3 page-columns page-full" data-number="20.3.1">
+<h3 data-number="20.3.1" class="anchored" data-anchor-id="internal-validity"><span class="header-section-number">20.3.1</span> Internal validity</h3>
+<p>When discussing the data generation process, we have used words like “create,” “influence,” and “produce” to refer to the role of explanatory variables in the process. These active words imply that the explanatory variables <em>cause</em> the target variable in some way. Indeed, models of the data generation process are meant to encode our ideas of causal processes.</p>
+<div class="page-columns page-full"><p>However, just because we wrote down a model idea and fit coefficient estimates in the data, that doesn’t mean the estimates we have <em>actually</em> reflect the true causal structure in the world - the true data generation process. If we have estimation bias through model misspecification, then our conclusions about how the explanatory variables cause the target variables may be miscalibrated or totally wrong. The <strong>internal validity</strong> of our conclusions may be threatened.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>internal validity</strong> = the extent to which statistical associations in a research study can be interpreted as causal relationships.</span></div></div>
+<p>Generally, you need three things to be true to establish cause:</p>
+<ol type="1">
+<li>A change in a target variable occurs when there is a change in an explanatory variable (i.e., association)</li>
+<li>The change in the explanatory variable preceded the change in the target variable (temporal precedence)</li>
+<li>Other explanations for the target variable change have been ruled out</li>
+</ol>
+<p>If researchers run an experiment, that means they are randomly assigning people to different experimental conditions as the explanatory variable and then measuring what changes in the target variable that induces. This explicit manipulation creates the association and temporal precedence, and the random assignment rules out the influence of any other explanatory variables.</p>
+<p>However, if we are dealing with observational data where the researchers did not create the variation in explanatory variables themselves, it is more difficult to establish that identified associations are causal. We cannot always establish temporal precedence, so our best efforts need to go into ruling out as many other possible explanations as possible.</p>
+<div class="page-columns page-full"><p>This is the role of statistical control - adding additional variables into a model in order to see if an association of interest is still present after controlling for these added variables. A third variable that actually causes explanatory and target variables of interest is known as a confound. If we leave a confound out of a statistical model, it will look like there is an association between the other variables of interest, but really this association is <strong>spurious</strong>. The estimate of the causal association is biased.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>spurious relationship</strong> = a statistical relationship that appears to be causal but is actually due to an unobserved confound</span></div></div>
+</section>
+<section id="external-validity" class="level3 page-columns page-full" data-number="20.3.2">
+<h3 data-number="20.3.2" class="anchored" data-anchor-id="external-validity"><span class="header-section-number">20.3.2</span> External validity</h3>
+<div class="page-columns page-full"><p>Another major source of estimation bias is our sampling process. As we’ve seen previously, we rarely collect truly representative samples of our population of interest. This can bias estimates of associations we calculate if the reason for over/under-representation of certain people in our sample is also related to one of the variables we care about. Estimation bias due to non-representative sampling threatens the <strong>external validity</strong> of our research - the extent to which our findings can generalize to people outside of our sample.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>external validity</strong> = the extent to which results in a research study can be generalized to people beyond the study’s sample.</span></div></div>
+<p>A classic example of biased sampling leading to biased estimation is the <a href="https://www.psychologytoday.com/us/blog/non-weird-science/202004/psychologys-weird-problem">WEIRD problem</a> in psychology, where most psychology research is conducted with participants from Western, Education, Industrialized, Rich, and Democratic societies - despite these societies being a very small fraction of the actual human population on Earth. This is a problem for scientific knowledge not simply because of the “fairness” of including different people in research. By excluding significant portions of the human population, research may miss the fact that there are cultural differences in even basic psychological processes like <a href="https://pubmed.ncbi.nlm.nih.gov/24708506/">facial expressions of emotion</a> or <a href="https://pubmed.ncbi.nlm.nih.gov/11381831/">visual scene processing</a>.</p>
+</section>
+</section>
+<section id="question-ambiguity" class="level2 page-columns page-full" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="question-ambiguity"><span class="header-section-number">20.4</span> Question ambiguity</h2>
+<p>Lastly, one of the biggest sources of poor statistical inference happens at the very beginning of the process - what question are you even trying to answer? The problem with this pitfall is that, without specifying your statistical question well, you might design a research study and collect data that can <em>never</em> tell you what you want to know, regardless of however you redo your analyses.</p>
+<p>This is why we opened this book with discussing how to pose a statistical question and why we have consistently highlighted that step throughout subsequent chapters. If you go straight to a statistical analysis without knowing your research goal and your estimand, you conduct a sort of <a href="https://www.the100.ci/2024/08/27/lets-do-statistics-the-other-way-around/">jeopardy analysis</a> - “here’s the answer, now what was the question?” This ambiguity can be strategic in the the short term, allowing you to hunt for any possible statistically significant result or to protect yourself from being wrong with a specific hypothesis. But in the long term, it creates a flimsy research record with poor theoretical foundations and a low chance of replicating.</p>
+<section id="incorrect-estimands" class="level3" data-number="20.4.1">
+<h3 data-number="20.4.1" class="anchored" data-anchor-id="incorrect-estimands"><span class="header-section-number">20.4.1</span> Incorrect estimands</h3>
+<p>Here is an example of what can go wrong when you don’t specify your estimand clearly, and then run an analysis for a fundamentally different question. Say you want to identify what is a better predictor of education attainment in college - SAT score or high school GPA. In a sample of students you fit two competing statistical models: one predicting college GPA using their SAT scores, and another predicting college GPA with high school GPA. In your first model you find that SAT is not a significant predictor of college grades, <span class="math inline">\(p=0.06\)</span>. Conversely, in your second model, you find that high school GPA is a significant predictor of college grades, <span class="math inline">\(p=0.04\)</span>. Does this mean that high school GPA is a significantly <em>better</em> predictor than SAT scores?</p>
+<p>Actually, we can’t conclude this from the results described. To see why this is wrong, look at these separate relationships plotted in <a href="#fig-ch20-directcomparison" class="quarto-xref">Figure&nbsp;<span>20.1</span></a>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ch20-directcomparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch20-directcomparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="chapter-20_files/figure-html/fig-ch20-directcomparison-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch20-directcomparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.1: .
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The actual correlation estimates in for each explanatory variable are very similar to each other = <span class="math inline">\(r = 0.38\)</span> vs.&nbsp;<span class="math inline">\(r=0.35\)</span>. The individual results just happen to be on either side of <span class="math inline">\(p=0.05\)</span>, but that does not mean that either of those models are significantly better than each other. The estimates we got from this analysis process told us something about the strength of relationship between college GPA and each separate explanatory variable, but it didn’t tell us the <em>difference</em> between the two effects, which is what our research question was really about.</p>
+<p>To answer <em>that</em> question, you need to estimate a different estimand - <span class="math inline">\(r_1 - r_2\)</span>. You then need to run a hypothesis test for that estimate against a null of 0. That estimate is 0.03, which will not be statistically significant at this sample size. We cannot conclude that high school GPA is a significantly better predictor of college GPA than SAT scores.</p>
+</section>
+<section id="p-hacking" class="level3 page-columns page-full" data-number="20.4.2">
+<h3 data-number="20.4.2" class="anchored" data-anchor-id="p-hacking"><span class="header-section-number">20.4.2</span> p-hacking</h3>
+<div class="page-columns page-full"><p>Another manifestiation of ambiguity is when a researcher does not operationalize their variables or specify their population well, and then runs several different versions of an analysis on different variable/sample compositions until a statistically significant effect is found. This is called <strong>p-hacking</strong>.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>p-hacking</strong> = the process of sequentially testing slightly different analyses until a statistically significant effect is found; creates inflated Type I error rates</span></div></div>
+<p>You can do a great many things while p-hacking:</p>
+<ul>
+<li>choosing slightly different explanatory/target variables</li>
+<li>transforming variables</li>
+<li>controlling for other variables</li>
+<li>removing certain outliers</li>
+<li>splitting the data into subgroups</li>
+</ul>
+<p>Et cetera. Each of these choices might seem to test the same vague, verbal research, but actually create different statistical research questions. The appropriate approach is either to specify and answer a specific statistical question, or to report the results of multiple analyses. However, when someone is p-hacking, they instead check the significance results of a single analysis first. If there is no statistically significant result, they try a different version of the analysis, or a different estimand within it, then check the significance again. They keep repeating this process with slightly different versions of the analysis until they finally arrive at the coveted p &lt; 0.05.</p>
+<p>This is different than the situations in prior chapters where we have fit multiple versions of statistical models. In those cases, we made decisions about the best model to use based on metrics that didn’t have to do with how significant any estimate in the model was. For checking model fit, we looked at things like posterior predictive checks or log-likelihood calculations to tell us if we should fit a different model form. P-hacking, on the other hand, is when you start with one model but decide it isn’t good enough because it doesn’t have a significant p-value. The problem with this approach is the same as the multiple comparisons problem we learned about earlier in this chapter. In Frequentist statistics, if an effect is truly equal to 0 in the population, setting an <span class="math inline">\(\alpha\)</span> level to 0.05 means that there is a 5% chance our analysis in a sample will return a false positive - find a significant effect, when there shouldn’t be one. But if we test many analyses over and over, the chance that <em>any</em> of them is a false positive starts to accumulate more than 5%. Even if there is no effect in the population, the probability is very high that at least one hypothesis test will (erroneously) show a significant result if a sufficiently large number of tests are conducted.</p>
+<p>Below are some simulations that show the effects of p-hacking on the Type I error rate (conducted on <a href="https://shiny.psy.lmu.de/felix/ShinyPHack/">this website</a>). For example, let’s say we measured the same target variable in 2 slightly different ways. We could p-hack by fitting a statistical model to each of these 2 different targets, and report whichever model turned out best. If the true effect was 0, across 1000 samples like this, we’d want only 5% of them to erroneously give us a significant result. But by reporting the best out of the two, this inflates our Type I error by nearly double, to 9.3%.</p>
+<p><img src="images/ch22-phack1.png" class="img-fluid"></p>
+<p>Another p-hacking method is to use different outlier removal methods until a significant p-value is found. There are a great many outlier detection methods, as seen among the options in the image below. If we try a different version of our model with each of these methods and report the best one, we get a Type I error rate of 25.5%.</p>
+<p><img src="images/ch22-phack2.png" class="img-fluid"></p>
+<p>Subgroup analysis is when you at first find a nonsignificant effect in the full dataset, so you decide to check the effect in specific subgroups of the data. E.g., in just males, or Asian participants, or people over 50, etc. The more subgroups you fit your model in, the more models you are running total, and the higher the Type I error goes.</p>
+<p><img src="images/ch22-phack3.png" class="img-fluid"></p>
+<p>This sequential testing wouldn’t be so much of a problem if all the models that were fit were reported and multiple comparison correction was performed on them. We don’t always know the best model we should be testing, so we might want to compare multiple ones and show how consistent or sensitive an effect is to model variations.</p>
+<p>However, p-hacking is pernicious because it <em>hides</em> the fact that multiple models were examined. Usually when p-hacking is done, researchers only report the one significant model they found as if that was the one model they intended to test all along. This makes the researcher look very smart (they always seem to be right with their hypotheses), but in actuality their research record is very fragile.</p>
+<p>P-hacking is not necessarily malicious behavior. Before the replication crisis, many well-meaning scientists engaged in the practice because they thought it was the proper method to do. However, we now know the problems it causes. It hurts scientific progress because it amplifies Type I error and keeps us from knowing about null results. Instead, we should endeavor to specify our research questions as concretely as we can, even when committing to certain details feels uncertain or uncomfortable. We’ll be wrong more often that way, but then we can adjust our theories and try again. Sometimes learning how much we <em>don’t</em> know yet is just as valuable as building evidence for a certain idea.</p>
+</section>
+</section>
+<section id="how-to-detect-questionable-research-practices" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="how-to-detect-questionable-research-practices"><span class="header-section-number">20.5</span> How to detect questionable research practices</h2>
+<p>If it’s important to keep questionable research practices out of our own research, the flip side is that it is important to detect it when others do it. That way, we know if we can trust their research or if we need to cast a skeptical eye.</p>
+<p>Detecting misinterpreted inferential results is easy if you periodically remind yourself what the correct interpretations are. Null hypothesis testing is complicated, and it’s understandable that one may forget every detail of it the longer you go between taking a statistics class and doing research. Keep this book or your own notes as a reference when you’re reviewing research, periodically remind yourself, and you can detect when people are discussing p-values or confidence intervals incorrectly.</p>
+<p>It is difficult to know when estimation bias is certainly happening, but it is easy to check if research authors have thought about it at all. Look to see if the authors have modeled plausible confounds, sampling bias, and alternative data generation processes. They should also explicitly report their assumptions about the data generation process and model fit checks so that these assumptions can be evaluated by the readers. Ideally, they will discuss the ways in which their sample can generalized to a wider population or not.</p>
+<p>To detect when someone is being ambiguous about their estimand, try specifying a statistical model and analysis yourself based only on a research paper’s introduction and written research question. Are there multiple plausible ways to interpret the question that lead to meaningfully different estimands or models? Does the analysis they actually performed fit any of these?</p>
+<p>P-hacking can very hard to detect for sure. In one study where just a few significant results are reported, you really have no way of knowing if this was an honest <em>a priori</em> hypothesis or a p-hacking job. But there are signs that might make you more or less suspicious. Things that are more likely to happen when p-hacking is in the picture include:</p>
+<ul>
+<li><p>When multiple results are reported in a paper, most of the p-values are in the range 0.01 &lt; p &lt; 0.05. When p-hacking, the goal is to just get to some result that is p &lt; 0.05. When a true effect is 0, it is easier to find a false positive p=0.04 than p=0.004.</p></li>
+<li><p>If modeling decisions seem weird to you. If a researcher says they are studying the effect of one construct on another, but they model them with operationalizations that are odd choices or not standard without good explanations, that may be a sign that they tested the standard versions of the variables first but found them to be nonsignificant.</p></li>
+<li><p>If effect sizes are unrealistically large. Remember that Cohen’s rules of thumb for effect sizes are that large effects are observable in real life; medium effects are observable in data to a trained eye; and small effects need statistics to detect. If a study reports a large effect size for something that no one seems to have noticed before, that should raise a warning flag that that result might be a false positive.</p></li>
+</ul>
+</section>
+<section id="protective-research-practices" class="level2 page-columns page-full" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="protective-research-practices"><span class="header-section-number">20.6</span> Protective research practices</h2>
+<p>No one wants to admit to intentionally doing questionable research practices. But we all want our hypotheses to be right and to reep the professional benefits of that. So intentionally or not, we will all be tempted at one time or another to engage in them. Thus, there are some protective research practices you can make a habit of that will help you stay honest and give your work the highest chance of being reproducible, replicable, and robust.</p>
+<section id="preregistration" class="level3 page-columns page-full" data-number="20.6.1">
+<h3 data-number="20.6.1" class="anchored" data-anchor-id="preregistration"><span class="header-section-number">20.6.1</span> Preregistration</h3>
+<p>When you specify your statistical question for yourself, you are writing down the details that matter about your variables, population, data generation process, estimand, and quantitative hypothesis. These details then inform the exact analysis you perform. But how does anyone else know that you specified these details ahead of time, instead of engaging in p-hacking?</p>
+<div class="page-columns page-full"><p><strong>Preregistration</strong> is the process of publicly writing down the analytic and research design decisions of a research study, before you perform the study. In a preregistration, you specify who you will sample data from, your intended sample size, your data cleaning steps, and what analyses you will perform. This holds you accountable for reporting the results of what you initially planned, no matter what those results are.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>preregistration</strong> = A public record of your research plans, published before doing any analyses.</span></div></div>
+<p>The important part of a preregistration is its public status - anyone can access your preregistration report and compare its details to what you eventually published. Various websites have been designed as ways to easily and freely write preregistrations such as the <a href="https://www.cos.io/initiatives/prereg">Open Science Foundation</a> or <a href="https://aspredicted.org/">AsPredicted.org</a>.</p>
+</section>
+<section id="conducting-replications" class="level3" data-number="20.6.2">
+<h3 data-number="20.6.2" class="anchored" data-anchor-id="conducting-replications"><span class="header-section-number">20.6.2</span> Conducting replications</h3>
+<p>Notably, not everything you do <em>has</em> to be pre-registered. Often times we get ideas for new ways of looking at data after it is collected, or data cleaning necessities arise that we didn’t anticipate. If you’re unsure of a specific hypothesis at first, it is okay to do exploratory research - collect some data, test out a bunch of options without a specific plan or hypothesis in mind, see what might be there.</p>
+<p>But you shouldn’t stop there. If you find something promising in the data that you didn’t initially plan, that might be a real effect to know about, or it might be spurious. For this reason, you should plan to conduct a replication in a new sample of data where you try to replicate the results of your first study. Ideally, this replication study is pre-registered so that it is clear you didn’t p-hack in order to make the two studies agree with each other.</p>
+</section>
+<section id="multiverse-analysis" class="level3 page-columns page-full" data-number="20.6.3">
+<h3 data-number="20.6.3" class="anchored" data-anchor-id="multiverse-analysis"><span class="header-section-number">20.6.3</span> Multiverse analysis</h3>
+<div class="page-columns page-full"><p>Another option is to report all the effect estimates across all analysis variations in a process known as <strong>multiverse analysis</strong>. In a case where you don’t know the specific operationalization of a variable you should use or which control variables you should include, you can check how robust your effect is by repeating analyses across different versions of these options and reporting the estimated effect sizes/confidence intervals for all of them - i.e., looking at the full multiverse of possibilities. If your effect holds across all these changes, they likely aren’t meaningfully important parts of the data generation process. If your effect depends of specific choices, that indicates what parts of the data generation process might be necessary to model and be aware of. If your effect is very fragile and only emerges under very specific combinations of data cleaning &amp; modeling, it might only be spurious.</p><div class="no-row-height column-margin column-container"><span class="margin-aside"><strong>multiverse analysis</strong> = reporting all the results of many different versions of an analysis, to see how robust a result is to different analysis choices</span></div></div>
+</section>
+<section id="transparency" class="level3" data-number="20.6.4">
+<h3 data-number="20.6.4" class="anchored" data-anchor-id="transparency"><span class="header-section-number">20.6.4</span> Transparency</h3>
+<p>Whatever you choose to do for your theorizing and data analysis, you should be transparent about it. Write down every decision you make and every outcome that happens, no matter how messy or complicated that process is, so that your line of thinking is traceable. In addition, it is good practice to host your study materials, data, and analysis scripts on open science repositories like <a href="https://researchbox.org/">Research Box</a>, so that other people can check your work and reproduce what you’ve done.</p>
+<p>A lot of folks are nervous about being transparent, because they’re afraid of the world finding out if and when they make a mistake. But if someone <em>did</em> make a mistake in research, wouldn’t you think it was important that we as a community can find it and correct it? Being fully transparent can be scary at first, but we’re doing complicated stuff at the bounds of human knowledge - no one expects you to always be perfect. Ultimately, transparency helps science move forward most productively and build the level of credibility we can rely on for real-world decisions.</p>
+</section>
+</section>
+<section id="sec-ch20-resources" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="sec-ch20-resources"><span class="header-section-number">20.7</span> Chapter resources</h2>
+<section id="learning-goals" class="level3" data-number="20.7.1">
+<h3 data-number="20.7.1" class="anchored" data-anchor-id="learning-goals"><span class="header-section-number">20.7.1</span> Learning goals</h3>
+<p>After reading this chapter, you should be able to:</p>
+<ul>
+<li>Define reproducibility, replicability, and robustness</li>
+<li>Avoid common misinterpretations of inferential statistics</li>
+<li>Discuss how estimation bias threatens causal inference and generalizability</li>
+<li>Describe the problems created by ambiguous estimands and p-hacking</li>
+<li>Identify signs of these inference pitfalls in published research</li>
+<li>Discuss the protective research practices available for increasing the credibility of one’s own research</li>
+</ul>
+</section>
+<section id="new-concepts" class="level3" data-number="20.7.2">
+<h3 data-number="20.7.2" class="anchored" data-anchor-id="new-concepts"><span class="header-section-number">20.7.2</span> New concepts</h3>
+<ul>
+<li><strong>reproducibility</strong>: When the same analysis performed on the same data produces the same result as an original research report.</li>
+<li><strong>replicability</strong>: When the same analysis performed on a new sample of data produces the same result as an original research report.</li>
+<li><strong>robustness</strong>: When a slightly different analysis performed on the same data produces the same result as an original research report.</li>
+<li><strong>family-wise error rate</strong>: When the null hypothesis is true, the probability of getting a false positive across any of a set of multiple statistical tests.</li>
+<li><strong>multiple comparison correction</strong>: The process of adjusting model estimates or significance criteria in order to minimize family-wise error rate.</li>
+<li><strong>Bonferroni adjustment</strong>: A method used for multiple comparison correction, in which family-wise error rate is controlled by dividing an <span class="math inline">\(alpha\)</span> criterion by the number of tests run.</li>
+<li><strong>internal validity</strong>: The extent to which statistical associations in a research study can be interpreted as causal relationships.</li>
+<li><strong>external validity</strong>: the extent to which results in a research study can be generalized to people beyond the study’s sample.</li>
+<li><strong>spurious relationship</strong>: A statistical relationship that appears to be causal but is actually due to an unobserved confound.</li>
+<li><strong>p-hacking</strong>: The process of sequentially testing slightly different analyses until a statistically significant effect is found; creates inflated Type I error rates.</li>
+<li><strong>preregistration</strong>: A public record of your research plans, published before doing any analyses.</li>
+<li><strong>multiverse analysis</strong>: Reporting all the results of many different versions of an analysis, to see how robust a result is to different analysis choices.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-19.html" class="pagination-link" aria-label="Study Planning">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Study Planning</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Copyright 2026 CC-BY-NC-SA</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/smburns47">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://bluesky.com/shannon47burns">
+      <i class="bi bi-bluesky" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/shannon47burns/">
+      <i class="bi bi-linkedin" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
